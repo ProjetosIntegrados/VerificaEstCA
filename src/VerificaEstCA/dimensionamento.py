@@ -81,7 +81,7 @@ def dimensionar(bw, h, d, d_linha, fck, mk, classe_aco):
     # armaduras adotadas
     as_adotada = max(as_tracao, asmin)
     as_compressao_adotada = max(as_compressao, as_compressao_min)
-    taxa_excedida = as_adotada + as_compressao > 0.04 * bw * h
+    taxa_excedida = as_adotada + as_compressao_adotada > 0.04 * bw * h
 
     return {
         "concreto": concreto,

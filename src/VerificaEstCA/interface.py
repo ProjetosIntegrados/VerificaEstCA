@@ -182,8 +182,6 @@ class Aplicativo:
         self.exibir("Valores de Armadura:", font=negrito)
         self.exibir(f"As: {r['as_tracao']:.2f} cm²")
         self.exibir(f"As′: {r['as_compressao']:.2f} cm²")
-        if r["subdimensionada"]:
-            self.exibir("A seção está subdimensionada")
 
         self.exibir(f"Asmin: {r['asmin']:.2f} cm²")
         if r["minimo_exige_dupla"]:
