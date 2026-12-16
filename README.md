@@ -190,7 +190,7 @@ $$\varepsilon_{s2} = \varepsilon_{cu} \, \frac{x_{lim} - d'}{x_{lim}}, \qquad \s
 
 $$A'_s = \frac{\Delta M_d}{(d - d') \, \sigma_{s2}}, \qquad \Delta A_s = \frac{\Delta M_d}{(d - d') \, f_{yd}}, \qquad A_s = A_{s1} + \Delta A_s$$
 
-O programa não desconta σcd da tensão na armadura comprimida (σ2* = σ2). É a forma simplificada apresentada por Masuero (2020). A forma completa dá um A′s um pouco maior, com a mesma armadura tracionada total.
+O programa não desconta σcd da tensão na armadura comprimida (σ2* = σ2). É a forma simplificada apresentada por Masuero (2020a, 2020b). A forma completa dá um A′s um pouco maior, com a mesma armadura tracionada total.
 
 Se d′ ≥ xlim, a armadura comprimida fica na região tracionada e o programa pede aumento de h ou de bw. Se A′s > As1, a seção é indicada como subdimensionada.
 
@@ -206,7 +206,7 @@ $$A_{s,adotada} + A'_s \le 0{,}04 \, b_w \, h$$
 
 Os testes ficam em [`tests/`](tests/) e não usam a interface gráfica. Eles chamam a função `dimensionar` e comparam o resultado com valores esperados. São 24 testes:
 
-- exercícios de Masuero (2020), com armadura simples e dupla, comparados com a resolução manuscrita do professor: concreto do Grupo I (fck = 25 MPa), do Grupo II (fck = 60 e 70 MPa) e aço CA-60;
+- exercícios resolvidos de Masuero (2020), com armadura simples e dupla, comparados com a resolução manuscrita do professor: os exercícios 1, 2 e 3 de Masuero (2020a), com concreto do Grupo I (fck = 25 MPa), e os exercícios de Masuero (2020b), com concreto do Grupo II (fck = 60 e 70 MPa) e aço CA-60. Cópias dos dois materiais estão na pasta [`docs/`](docs/);
 - exemplos e casos de verificação do grupo (armadura simples e dupla, valores insuficientes, seção subdimensionada, taxa máxima excedida e os dois avisos juntos);
 - entradas inválidas (bw nulo, d = h, d′ = d, fck fora de 20 a 90 MPa, Mk nulo e aço em branco).
 
@@ -220,7 +220,7 @@ python -m venv .venv
 
 No Linux e no macOS, use `.venv/bin/python` no lugar de `.venv\Scripts\python.exe`. O resultado esperado é `24 passed`.
 
-Os valores esperados dos casos do grupo foram obtidos com o próprio programa e servem para detectar mudanças indevidas. A validação independente é a comparação com os exercícios de Masuero. Nos exemplos do Grupo II, o programa arredonda a deformação εcu para 4 casas decimais (2,9‰ em vez de 2,88‰ para fck = 60 MPa), o que muda A′s em cerca de 1%. A resistência média à tração fct,m do Grupo II usa 2,12·ln(1 + 0,11·fck); o professor indica 2,12·ln(1 + 0,11·(fck + 8)) para a NBR 6118:2023, o que altera a armadura mínima nesses concretos (ainda sem teste de referência).
+Os valores esperados dos casos do grupo foram obtidos com o próprio programa e servem para detectar mudanças indevidas. A validação independente é a comparação com os exercícios de Masuero (2020a, 2020b). Nos exemplos do Grupo II, o programa arredonda a deformação εcu para 4 casas decimais (2,9‰ em vez de 2,88‰ para fck = 60 MPa), o que muda A′s em cerca de 1%. A resistência média à tração fct,m do Grupo II usa 2,12·ln(1 + 0,11·fck); o professor indica 2,12·ln(1 + 0,11·(fck + 8)) para a NBR 6118:2023, o que altera a armadura mínima nesses concretos (ainda sem teste de referência).
 
 ## Autores
 
@@ -238,9 +238,10 @@ Os valores esperados dos casos do grupo foram obtidos com o próprio programa e 
 ## Referências
 
 1. ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **ABNT NBR 6118:2023**: Projeto de estruturas de concreto: Procedimento. Rio de Janeiro: ABNT, 2023.
-2. MASUERO, J. R. **Flexão de seção retangular: dimensionamento, exercícios comentados I**. Material didático manuscrito, 5 ago. 2020.
-3. Material didático da disciplina de Estruturas de Concreto Armado II, profa. Paula Manica.
-4. Material didático sobre dimensionamento à flexão de elementos de concreto armado, Grupos I e II de concretos, com base na NBR 6118:2023.
+2. MASUERO, J. R. **Flexão de seção retangular: dimensionamento, exercícios comentados I**. Material didático manuscrito, 5 ago. 2020 (2020a).
+3. MASUERO, J. R. **Flexão de seção retangular: dimensionamento, exercícios comentados II**. Material didático manuscrito, 4 ago. 2020 (2020b).
+4. Material didático da disciplina de Estruturas de Concreto Armado II, profa. Paula Manica.
+5. Material didático sobre dimensionamento à flexão de elementos de concreto armado, Grupos I e II de concretos, com base na NBR 6118:2023.
 
 ## Licença
 
