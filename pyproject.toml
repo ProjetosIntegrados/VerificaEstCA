@@ -1,4 +1,4 @@
-[tool.poetry]
+ool.poetry]
 name = "VerificaEstCA"
 version = "1.0.4"
 description = "Programa para o cálculo das armaduras longitudinais de uma viga de concreto armado de geometria retangular"
@@ -8,7 +8,7 @@ readme = "README.md"
 package-mode = false
 
 [tool.poetry.dependencies]
-python = ">=3.11,<3.14"
+python = ">=3.11"
 
 [tool.poetry.group.dev.dependencies]
 pytest = ">=8,<9"

@@ -138,7 +138,7 @@ class Aplicativo:
         tela.Label(
             self.janela,
             text="A partir do fck informado, foram determinados os parâmetros do concreto:",
-            justify="left", wraplength=560,
+            justify="left", wraplength=420,
         ).pack(anchor="w", padx=15, pady=(12, 6))
 
         parametros = [
